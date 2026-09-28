@@ -26,6 +26,7 @@
 
       ../../system/services/avahi.nix
       ../../system/services/flatpak.nix
+      ../../system/services/guix.nix
       ../../system/services/locate.nix
       ../../system/services/ollama.nix
       ../../system/services/ssh.nix
