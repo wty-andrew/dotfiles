@@ -19,6 +19,7 @@ _: {
       defaultApplications = {
         "application/zip" = [ "engrampa.desktop" ];
         "application/gzip" = [ "engrampa.desktop" ];
+        "inode/directory" = [ "thunar.desktop" ];
       };
     };
 

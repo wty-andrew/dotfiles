@@ -26,4 +26,6 @@
   home.sessionPath = [
     "${config.home.homeDirectory}/.emacs.d/bin"
   ];
+
+  xdg.mimeApps.defaultApplications."text/plain" = "emacsclient.desktop";
 }
