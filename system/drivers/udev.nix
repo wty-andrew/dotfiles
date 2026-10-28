@@ -1,7 +1,7 @@
 { pkgs, ... }: {
   services.udev.packages = with pkgs; [
     openocd
-    platformio-core
+    platformio-core.udev
     stlink
   ];
 
