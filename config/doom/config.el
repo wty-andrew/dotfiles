@@ -157,8 +157,12 @@
 
 (setq org-agenda-files (list (concat org-directory "agenda")))
 
-;; Misc
+;; lisp
 (setq inferior-lisp-program "ros -Q run")
+
+(after! macrostep
+  (evil-make-overriding-map macrostep-mode-map 'normal)
+  (add-hook 'macrostep-mode-hook #'evil-normalize-keymaps))
 
 ;; Copilot
 (use-package! copilot
