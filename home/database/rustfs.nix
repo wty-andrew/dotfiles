@@ -1,5 +1,6 @@
 { pkgs, ... }: {
   home.packages = with pkgs; [
-    minio-client
+    rustfs
+    rustfs-cli
   ];
 }
