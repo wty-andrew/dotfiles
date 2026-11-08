@@ -11,5 +11,6 @@
     ./scala.nix
     ./scheme.nix
     ./typescript.nix
+    ./zig.nix
   ];
 }
