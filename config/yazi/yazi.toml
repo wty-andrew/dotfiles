@@ -1,4 +1,4 @@
-"$schema" = "https://yazi-rs.github.io/schemas/yazi.json"
+#:schema https://yazi-rs.github.io/schemas/yazi.json
 
 [mgr]
 ratio = [2, 3, 3]
@@ -9,4 +9,4 @@ open = [{ run = 'xdg-open "$@"', orphan = true, for = "linux" }]
 extract = [{ run = 'ouch d -y "$@"', for = "unix" }]
 
 [open]
-append_rules = [{ name = "*.pdf", use = "open" }]
+append_rules = [{ url = "*.pdf", use = "open" }]

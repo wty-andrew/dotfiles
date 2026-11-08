@@ -15,11 +15,15 @@
     ];
 
     extraConfig = ''
+      set -g allow-passthrough on
+      set -g focus-events on
+      set -s extended-keys on
+      set -as terminal-features 'xterm*:extkeys'
+
       # Color
       set -sg terminal-overrides ",*:RGB"
 
       # Keybindings
-
       unbind %
       unbind '"'
       bind | split-window -h
@@ -37,7 +41,7 @@
 
       # vi mode
       set-window-option -g mode-keys vi
-      bind-key -T copy-mode-vi v send -X begin-selection
+      bind -T copy-mode-vi v send -X begin-selection
     '';
   };
 
