@@ -7,6 +7,7 @@
     ./llama.nix
     ./lmstudio.nix
     ./openspec.nix
+    ./paperclip.nix
     ./pi.nix
     ./repomix.nix
     ./skills.nix
