@@ -108,6 +108,7 @@
           stable-overlay
           emacs-overlay.overlay
           llm-agents.overlays.shared-nixpkgs
+          (import ./overlays)
         ];
       };
 
@@ -154,5 +155,7 @@
       nixosConfigurations = forAllProfiles mkNixos;
 
       homeConfigurations = forAllProfiles mkHome;
+
+      packages.${system} = import ./pkgs { inherit pkgs; };
     };
 }
