@@ -26,7 +26,13 @@
   fileSystems."/mnt/data" =
     { device = "/dev/disk/by-uuid/6c0c4873-6b6e-4fb1-94bd-91f7f903b6c2";
       fsType = "btrfs";
-      options = [ "compress=zstd" "noatime" ];
+      options = [ "compress=zstd" "noatime" "nofail" ];
+    };
+
+  fileSystems."/mnt/bulk" =
+    { device = "/dev/disk/by-uuid/f87d24f6-9d84-41f7-b367-11dd33e9419f";
+      fsType = "btrfs";
+      options = [ "compress=zstd" "noatime" "nofail" ];
     };
 
   swapDevices =
