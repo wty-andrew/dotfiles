@@ -68,6 +68,11 @@
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
     };
+
+    codex-desktop-linux = {
+      url = "github:ilysenko/codex-desktop-linux";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {
@@ -83,7 +88,7 @@
     ];
   };
 
-  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, home-manager, emacs-overlay, catppuccin, sops-nix, noctalia, waveforms, hermes-agent, llm-agents, ... }:
+  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, home-manager, emacs-overlay, catppuccin, sops-nix, noctalia, waveforms, hermes-agent, llm-agents, codex-desktop-linux, ... }:
     let
       system = "x86_64-linux";
       hostname = "nixos";
@@ -141,6 +146,7 @@
             catppuccin.homeModules.catppuccin
             sops-nix.homeManagerModules.sops
             noctalia.homeModules.default
+            codex-desktop-linux.homeManagerModules.default
           ];
         };
     in
