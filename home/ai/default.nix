@@ -12,5 +12,6 @@
     ./repomix.nix
     ./skills.nix
     ./spec-kit.nix
+    ./strata.nix
   ];
 }
