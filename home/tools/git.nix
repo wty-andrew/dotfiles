@@ -1,6 +1,7 @@
 { config, pkgs, ... }: {
   home.packages = with pkgs; [
     delta
+    forgejo-cli
     gh
     llm-agents.gitbutler
     gitmoji-cli
