@@ -1,0 +1,27 @@
+onboarding = false
+
+[theme]
+name = "terminal"
+auto_switch = false
+
+[keys]
+prefix = "ctrl+a"
+focus_pane_up = ["prefix+k", "ctrl+shift+k"]
+focus_pane_down = ["prefix+j", "ctrl+shift+j"]
+focus_pane_left = ["prefix+h", "ctrl+shift+h"]
+focus_pane_right = ["prefix+l", "ctrl+shift+l"]
+previous_tab = ["prefix+p", "alt+["]
+next_tab = ["prefix+n", "alt+]"]
+split_horizontal = "prefix+minus"
+split_vertical = "prefix+|"
+navigate_workspace_up = ["up", "k"]
+navigate_workspace_down = ["down", "j"]
+previous_workspace = ["alt+shift+["]
+next_workspace = ["alt+shift+]"]
+
+[ui]
+status_indicators = "symbols"
+
+[ui.toast]
+delivery = "system"
+

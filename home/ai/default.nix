@@ -3,6 +3,7 @@
     ./antigravity.nix
     ./claude-code.nix
     ./codex.nix
+    ./herdr.nix
     ./hermes.nix
     ./llama.nix
     ./lmstudio.nix
