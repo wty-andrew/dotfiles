@@ -1,10 +1,11 @@
-{ config, pkgs, lib, ... }: {
+{ config, pkgs, ... }: {
   home.packages = with pkgs; [
-    (lib.lowPrio minikube) # prevent kubectl conflict
+    cilium-cli
+    hubble
     krew
     kubectl
     kubernetes-helm
-    # (lib.lowPrio k3s) # lowPrio to prevent kubectl conflict
+    kind
   ];
 
   programs.k9s.enable = true;
