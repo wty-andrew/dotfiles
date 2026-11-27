@@ -39,3 +39,12 @@ hl.window_rule({
     float = true,
     size = { 1080, 920 },
 })
+
+-- Temp
+hl.window_rule({
+    match = { class = ".*__debug.*" },
+    workspace = "6 silent",
+    monitor = "DP-1 silent",
+    no_initial_focus = true,
+    render_unfocused = true,
+})
