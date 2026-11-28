@@ -1,0 +1,32 @@
+services:
+  app:
+    container_name: doco-cd
+    image: ghcr.io/kimdre/doco-cd:0.138.0
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Taipei
+      LOG_LEVEL: info
+      POLL_CONFIG: |
+        - url: https://github.com/wty-andrew/homedium.git
+          reference: dev
+          interval: 30
+      SOPS_AGE_KEY_FILE: /run/secrets/sops_age_key
+    secrets:
+      - sops_age_key
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - data:/data
+    cap_drop:
+      - ALL
+    healthcheck:
+      start_period: 15s
+      interval: 30s
+      timeout: 5s
+      retries: 3
+
+secrets:
+  sops_age_key:
+    file: /run/secrets/doco-cd/age-key
+
+volumes:
+  data:
