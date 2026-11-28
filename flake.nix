@@ -75,6 +75,10 @@
     };
 
     herdr-nix.url = "github:herdrdev/herdr-nix";
+
+    comfyui-nix = {
+      url = "github:utensils/comfyui-nix";
+    };
   };
 
   nixConfig = {
@@ -83,16 +87,18 @@
       "https://noctalia.cachix.org"
       "https://cache.numtide.com"
       "https://herdr.cachix.org"
+      "https://comfyui.cachix.org"
     ];
     extra-trusted-public-keys = [
       "hyprland.cachix.org-1:a7pgxzMz7+chwVL3/pzj6jIBMioiJM7ypFP8PwtkuGc="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "niks3.numtide.com-1:DTx8wZduET09hRmMtKdQDxNNthLQETkc/yaX7M4qK0g="
       "herdr.cachix.org-1:3nH7IStRsS0ASfdonA0DCRR2ZrSCeWitZ7Kwew0cR4I="
+      "comfyui.cachix.org-1:33mf9VzoIjzVbp0zwj+fT51HG0y31ZTK3nzYZAX0rec="
     ];
   };
 
-  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, home-manager, emacs-overlay, catppuccin, sops-nix, noctalia, waveforms, hermes-agent, llm-agents, codex-desktop-linux, ... }:
+  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, home-manager, emacs-overlay, catppuccin, sops-nix, noctalia, waveforms, hermes-agent, llm-agents, codex-desktop-linux, comfyui-nix, ... }:
     let
       system = "x86_64-linux";
       hostname = "nixos";
@@ -112,6 +118,7 @@
           stable-overlay
           emacs-overlay.overlay
           llm-agents.overlays.shared-nixpkgs
+          comfyui-nix.overlays.default
           (import ./overlays)
         ];
       };
