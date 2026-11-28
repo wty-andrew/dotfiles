@@ -21,6 +21,10 @@
 
   nixpkgs.config.allowUnfree = true;
 
+  zramSwap.enable = true;
+
+  services.earlyoom.enable = true;
+
   environment.systemPackages = with pkgs; [
     git # required for flakes
     ntfs3g

@@ -49,4 +49,11 @@
   users.users.${username}.openssh.authorizedKeys.keys = [
     "ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIC/F/n3+57DKfSMMZRC2/gT8iIIhxqMZ4idohhhbOSiq wty.andrew@gmail.com"
   ];
+
+  services.earlyoom = {
+    freeSwapThreshold = 4;
+    freeMemThreshold = 8;
+  };
+
+  zramSwap.memoryPercent = 25;
 }
