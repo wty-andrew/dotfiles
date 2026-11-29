@@ -1,4 +1,4 @@
-{ config, pkgs, lib, ... }: {
+{ config, pkgs, lib, helpers, ... }: {
   home.packages = with pkgs; [
     fzf
   ];
@@ -33,7 +33,7 @@
     };
 
     initContent = lib.mkOrder 550 ''
-      fpath+=(${toString ../../config/zsh/site-functions})
+      fpath+=(${helpers.runtimePath ../../config/zsh/site-functions})
     '';
 
     plugins = with pkgs; [

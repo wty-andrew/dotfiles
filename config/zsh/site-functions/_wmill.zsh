@@ -1,6 +1,6 @@
 #compdef wmill
 
-# zsh completion support for wmill v1.875.0
+# zsh completion support for wmill v1.876.0
 
 autoload -U is-at-least
 
