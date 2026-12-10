@@ -61,6 +61,13 @@ hl.config({
     },
 })
 
+-- unscale Xwayland
+hl.config({
+  xwayland = {
+    force_zero_scaling = true
+  }
+})
+
 -- Input
 hl.config({
     input = {

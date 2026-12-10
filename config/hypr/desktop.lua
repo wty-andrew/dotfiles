@@ -29,3 +29,20 @@ hl.workspace_rule({ workspace = "12", monitor = "HDMI-A-1", persistent = true })
 hl.bind("SUPER + B", hl.dsp.exec_cmd("firefox-nightly"))
 hl.bind("SUPER + C", hl.dsp.exec_cmd("chromium-browser"))
 hl.bind("SUPER + Z", hl.dsp.exec_cmd("zen"))
+
+hl.window_rule({
+    match = { class = ".*__debug.*" },
+    workspace = "6 silent",
+    monitor = "DP-1 silent",
+    no_initial_focus = true,
+    render_unfocused = true,
+})
+
+
+hl.window_rule({
+    match = {
+        class = "chromium-browser" ,
+        initial_title = ".*BrowserOS neo.*",
+    },
+    workspace = "special:magic-1 silent",
+})

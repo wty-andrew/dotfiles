@@ -40,6 +40,9 @@
 
     trusted-users = [ "root" "@wheel" ];
 
+    stalled-download-timeout = 60;
+    filetransfer-retry-attempts = 10;
+
     substituters = [
       "https://cache.nixos.org"
       "https://cache.nixos-cuda.org"

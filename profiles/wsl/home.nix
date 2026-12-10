@@ -18,5 +18,6 @@
 
   home.sessionPath = [
     "/snap/bin"
+    "/usr/lib/wsl/lib"
   ];
 }

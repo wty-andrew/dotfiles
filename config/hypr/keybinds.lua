@@ -34,6 +34,13 @@ end
 hl.bind("SUPER + SPACE", hl.dsp.workspace.toggle_special("magic"))
 hl.bind("SUPER + SHIFT + SPACE", hl.dsp.window.move({ workspace = "special:magic" }))
 
+hl.bind("SUPER + F1", hl.dsp.workspace.toggle_special("magic-1"))
+hl.bind("SUPER + SHIFT + F1", hl.dsp.window.move({ workspace = "special:magic-1" }))
+hl.bind("SUPER + F2", hl.dsp.workspace.toggle_special("magic-2"))
+hl.bind("SUPER + SHIFT + F2", hl.dsp.window.move({ workspace = "special:magic-2" }))
+hl.bind("SUPER + F3", hl.dsp.workspace.toggle_special("magic-3"))
+hl.bind("SUPER + SHIFT + F3", hl.dsp.window.move({ workspace = "special:magic-3" }))
+
 -- Noctalia
 hl.bind("ALT + Tab", hl.dsp.exec_cmd("noctalia msg window-switcher"))
 hl.bind("SUPER + Return", hl.dsp.exec_cmd("noctalia msg panel-toggle control-center"))

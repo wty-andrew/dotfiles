@@ -11,6 +11,22 @@
     # this is new default for home.stateVersion 26.05
     dotDir = "${config.xdg.configHome}/zsh";
 
+    history = {
+      ignoreDups = true;
+      ignoreAllDups = true;
+      expireDuplicatesFirst = true;
+      ignoreSpace = true;
+      saveNoDups = true;
+
+      ignorePatterns = [
+        "ls"
+        "ll"
+        "cd"
+        "cd *"
+        "pwd"
+      ];
+    };
+
     oh-my-zsh = {
       enable = true;
       plugins = [
@@ -34,6 +50,10 @@
 
     initContent = lib.mkOrder 550 ''
       fpath+=(${helpers.runtimePath ../../config/zsh/site-functions})
+    '';
+
+    envExtra = ''
+      [[ -r ${helpers.runtimePath ../../config/zsh/env.zsh} ]] && source ${helpers.runtimePath ../../config/zsh/env.zsh}
     '';
 
     plugins = with pkgs; [

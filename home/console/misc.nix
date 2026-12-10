@@ -41,5 +41,6 @@
     lsof
     jq
     just
+    yq
   ];
 }
