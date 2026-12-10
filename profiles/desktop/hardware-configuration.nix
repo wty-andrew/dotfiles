@@ -35,6 +35,12 @@
       options = [ "compress=zstd" "noatime" "nofail" ];
     };
 
+  fileSystems."/mnt/hdd" =
+    { device = "/dev/disk/by-uuid/b1e4efc1-0535-4ffc-b5a9-7ce1b21cd8d0";
+      fsType = "ext4";
+      options = [ "defaults" "noatime" "nofail" ];
+    };
+
   swapDevices =
     [ { device = "/dev/disk/by-uuid/47757127-5c21-42df-81e8-bb50f0d7b78d"; }
     ];

@@ -51,8 +51,8 @@
   ];
 
   services.earlyoom = {
-    freeSwapThreshold = 4;
-    freeMemThreshold = 8;
+    freeSwapThreshold = 3;
+    freeMemThreshold = 3;
   };
 
   zramSwap.memoryPercent = 25;
