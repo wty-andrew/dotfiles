@@ -11,8 +11,8 @@
     package = (pkgs.vscode.override { isInsiders = true; }).overrideAttrs (oldAttrs: {
       src = builtins.fetchTarball {
         # redirected url from: https://update.code.visualstudio.com/latest/linux-x64/insider
-        url = "https://vscode.download.prss.microsoft.com/dbazure/download/insider/d4434528dd269c894c309379dbc26f48d4a3f803/code-insider-x64-1784570601.tar.gz";
-        sha256 = "044fm5aafrkk7l1dm73slh8w25yin4s0y02yi9090vprjw6vilxg";
+        url = "https://vscode.download.prss.microsoft.com/dbazure/download/insider/0c612946931942497360d5b93f469aad99dcc113/code-insider-x64-1796405668.tar.gz";
+        sha256 = "1siayhv8ygvhpr00jgw26n44sv3vrzifjzhmbxdm7q4i44irgaz6";
       };
       version = "latest";
     });
