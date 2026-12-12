@@ -13,6 +13,8 @@
       ../../system/desktop-environment/thunar.nix
       ../../system/desktop-environment/zsh.nix
 
+      ../../system/development/android.nix
+
       ../../system/drivers/audio.nix
       ../../system/drivers/bluetooth.nix
       ../../system/drivers/controller.nix

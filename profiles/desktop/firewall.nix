@@ -1,4 +1,4 @@
-_: {
+{ config, ... }: {
   networking = {
     firewall = {
       enable = true;
@@ -21,6 +21,11 @@ _: {
         ip daddr 224.0.0.0/4 udp dport 0-65535 accept
         ip saddr 224.0.0.0/4 udp sport 0-65535 accept
       '';
+
+      interfaces.tailscale0 = {
+        allowedTCPPorts = [ 6768 ]; # orca
+        allowedUDPPorts = [ config.services.tailscale.port ];
+      };
     };
 
     nftables.enable = true;

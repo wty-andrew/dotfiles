@@ -9,6 +9,7 @@
     ./llama.nix
     ./lmstudio.nix
     ./openspec.nix
+    ./orca.nix
     ./paperclip.nix
     ./pi.nix
     ./repomix.nix
