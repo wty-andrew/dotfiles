@@ -79,6 +79,11 @@
     comfyui-nix = {
       url = "github:utensils/comfyui-nix";
     };
+
+    omp = {
+      url = "github:can1357/oh-my-pi";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
   };
 
   nixConfig = {
@@ -98,7 +103,24 @@
     ];
   };
 
-  outputs = inputs @ { self, nixpkgs, nixpkgs-stable, home-manager, emacs-overlay, catppuccin, sops-nix, noctalia, waveforms, hermes-agent, llm-agents, codex-desktop-linux, comfyui-nix, ... }:
+  outputs =
+    inputs@{
+      self,
+      nixpkgs,
+      nixpkgs-stable,
+      home-manager,
+      catppuccin,
+      codex-desktop-linux,
+      comfyui-nix,
+      emacs-overlay,
+      hermes-agent,
+      llm-agents,
+      noctalia,
+      omp,
+      sops-nix,
+      waveforms,
+      ...
+    }:
     let
       system = "x86_64-linux";
       hostname = "nixos";
@@ -125,22 +147,37 @@
 
       helpers = {
         # taken from: https://github.com/nix-community/home-manager/issues/257
-        runtimePath = path: "/home/${username}/dotfiles" + nixpkgs.lib.removePrefix (toString self) (toString path);
+        runtimePath =
+          path: "/home/${username}/dotfiles" + nixpkgs.lib.removePrefix (toString self) (toString path);
 
         # taken from: https://www.reddit.com/r/NixOS/comments/scf0ui/how_would_i_update_desktop_file/
-        patchDesktopEntry = pkg: appName: from: to: nixpkgs.lib.hiPrio (
-          pkgs.runCommand "patched-desktop-entry-for-${appName}" { } ''
-            ${pkgs.coreutils}/bin/mkdir -p $out/share/applications
-            ${pkgs.gnused}/bin/sed 's#${from}#${to}#g' < ${pkg}/share/applications/${appName}.desktop > $out/share/applications/${appName}.desktop
-          ''
-        );
+        patchDesktopEntry =
+          pkg: appName: from: to:
+          nixpkgs.lib.hiPrio (
+            pkgs.runCommand "patched-desktop-entry-for-${appName}" { } ''
+              ${pkgs.coreutils}/bin/mkdir -p $out/share/applications
+              ${pkgs.gnused}/bin/sed 's#${from}#${to}#g' < ${pkg}/share/applications/${appName}.desktop > $out/share/applications/${appName}.desktop
+            ''
+          );
       };
 
-      forAllProfiles = nixpkgs.lib.genAttrs [ "desktop" "laptop" "wsl" ];
+      forAllProfiles = nixpkgs.lib.genAttrs [
+        "desktop"
+        "laptop"
+        "wsl"
+      ];
 
-      mkNixos = profile:
+      mkNixos =
+        profile:
         nixpkgs.lib.nixosSystem {
-          specialArgs = { inherit inputs username hostname system; };
+          specialArgs = {
+            inherit
+              inputs
+              username
+              hostname
+              system
+              ;
+          };
           modules = [
             (./. + "/profiles/${profile}/configuration.nix")
             sops-nix.nixosModules.sops
@@ -149,7 +186,8 @@
           ];
         };
 
-      mkHome = profile:
+      mkHome =
+        profile:
         home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
           extraSpecialArgs = { inherit inputs username helpers; };
@@ -159,6 +197,7 @@
             sops-nix.homeManagerModules.sops
             noctalia.homeModules.default
             codex-desktop-linux.homeManagerModules.default
+            omp.homeManagerModules.default
           ];
         };
     in
